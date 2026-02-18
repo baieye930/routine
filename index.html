@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Routine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f5f4f0;
+  --ink:#0f0f0f;
+  --red:#e63022;
+  --muted:#999;
+  --border:#d8d6d0;
+  --light:#f0ede8;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+
+body{
+  font-family:'IBM Plex Sans KR',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  max-width:430px;
+  margin:0 auto;
+  min-height:100vh;
+  padding-bottom:80px;
+}
+
+/* HEADER */
+.header{
+  padding:52px 24px 20px;
+  border-bottom:2px solid var(--ink);
+}
+.header-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:64px;
+  line-height:.9;
+}
+.header-title span{color:var(--red);}
+
+/* LIST */
+.category{
+  border-bottom:1px solid var(--border);
+}
+.cat-label{
+  padding:16px 24px 6px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 24px;
+  border-top:1px solid var(--border);
+  cursor:pointer;
+}
+.item:active{background:var(--light);}
+.item-name{font-size:15px;}
+.item.checked .item-name{
+  text-decoration:line-through;
+  color:var(--muted);
+}
+.item-box{
+  width:18px;height:18px;
+  border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;
+}
+.item.checked .item-box{
+  background:#0f0f0f;
+  color:#fff;
+  border-color:#0f0f0f;
+}
+
+/* PROGRESS */
+.progress{
+  padding:20px 24px;
+  border-bottom:1px solid var(--border);
+}
+.progress-text{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:40px;
+}
+.progress-bar{
+  height:2px;
+  background:var(--border);
+  margin-top:8px;
+  position:relative;
+}
+.progress-fill{
+  position:absolute;
+  height:100%;
+  left:0;top:0;
+  background:#0f0f0f;
+  width:0%;
+  transition:.4s;
+}
+
+/* BOTTOM */
+.bottom{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:430px;
+  background:#0f0f0f;
+  color:#fff;
+  padding:14px 24px;
+  display:flex;
+  justify-content:space-between;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="header-title">DAILY<br><span>ROUTINE</span></div>
+</div>
+
+<div class="progress">
+  <div class="progress-text" id="percent">0%</div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="fill"></div>
+  </div>
+</div>
+
+<div class="category">
+  <div class="cat-label">Training</div>
+  <div class="item" onclick="toggle(this)">
+    <div class="item-name">웨이트 트레이닝</div>
+    <div class="item-box"></div>
+  </div>
+  <div class="item" onclick="toggle(this)">
+    <div class="item-name">런닝</div>
+    <div class="item-box"></div>
+  </div>
+</div>
+
+<div class="category">
+  <div class="cat-label">Mind</div>
+  <div class="item" onclick="toggle(this)">
+    <div class="item-name">일기 쓰기</div>
+    <div class="item-box"></div>
+  </div>
+  <div class="item" onclick="toggle(this)">
+    <div class="item-name">독서</div>
+    <div class="item-box"></div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>Keep Going</div>
+  <div id="count">0/4</div>
+</div>
+
+<script>
+const items=document.querySelectorAll('.item');
+const percent=document.getElementById('percent');
+const fill=document.getElementById('fill');
+const count=document.getElementById('count');
+
+function toggle(el){
+  el.classList.toggle('checked');
+  update();
+}
+
+function update(){
+  let done=0;
+  items.forEach(i=>{
+    if(i.classList.contains('checked')) done++;
+  });
+  const total=items.length;
+  const pct=Math.round(done/total*100);
+  percent.textContent=pct+"%";
+  fill.style.width=pct+"%";
+  count.textContent=done+"/"+total;
+}
+</script>
+
+</body>
+</html>
